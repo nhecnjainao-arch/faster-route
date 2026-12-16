@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="robots" content="noindex">
+<title>Faster Route</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="view-home" class="view">
+    <header class="top"><h1>Faster Route</h1><button id="mode" class="mode" type="button"></button></header>
+
+    <div id="setup" class="card setup" hidden></div>
+
+    <form id="find" class="card" autocomplete="off">
+      <label for="atm">Where is your call?</label>
+      <input id="atm" type="search" placeholder="ATM ID, for example 1200" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+      <div id="matches" class="list" aria-live="polite"></div>
+      <div id="recent" class="chips"></div>
+    </form>
+
+    <div class="card">
+      <div class="row"><h2>Going home</h2><button id="refresh" class="link" type="button">Refresh</button></div>
+      <div id="homeInfo" aria-live="polite"></div>
+      <button id="goHome" class="primary big" type="button">Go home</button>
+    </div>
+
+    <div class="card" id="leaveCard" hidden>
+      <h2>Best time to leave</h2>
+      <p id="leaveBest" class="lead"></p>
+      <div id="bars" class="bars" role="group" aria-label="Minutes to get home by leaving time"></div>
+      <p id="leavePick" class="muted" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="view-map" class="view" hidden>
+    <div id="map"></div>
+    <div id="pickBar" class="pickbar" hidden><span></span><button type="button" id="pickCancel">Cancel</button></div>
+    <div id="sheet" class="sheet"></div>
+  </section>
+
+  <section id="view-settings" class="view" hidden>
+    <header class="top"><h1>Settings</h1></header>
+    <div class="card">
+      <h2>Home</h2>
+      <p id="homeNow" class="muted"></p>
+      <div class="btns"><button type="button" id="homeGps">Use where I am now</button><button type="button" id="homeTap">Pick on map</button></div>
+      <form id="homePaste" class="inline"><input aria-label="Home coordinates" placeholder="Or paste 24.65, 46.84"><button>Save</button></form>
+    </div>
+    <div class="card">
+      <h2>ATM list</h2>
+      <p id="atmNow" class="muted"></p>
+      <div class="btns"><label class="btn">Import list file<input id="atmFile" type="file" accept=".json,application/json"></label><button type="button" id="addSite">Add one site</button></div>
+    </div>
+    <div class="card">
+      <h2>Live traffic</h2>
+      <p id="keyNow" class="muted"></p>
+      <form id="keyForm" class="inline"><input type="password" aria-label="TomTom API key" placeholder="Paste your TomTom API key" autocomplete="off"><button>Save</button></form>
+      <p class="muted small">The key is free at developer.tomtom.com. It is stored only on this phone.</p>
+    </div>
+    <div class="card">
+      <h2>Appearance</h2>
+      <div class="seg" id="theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
+    </div>
+    <p class="muted small pad">Your sites, home and key stay on this phone. To calculate a route, its start and end points are sent to the routing service (TomTom with a key, OpenStreetMap routing without one).</p>
+  </section>
+</main>
+
+<nav>
+  <button type="button" data-view="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+  <button type="button" data-view="map"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Map</button>
+  <button type="button" data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+</nav>
+
+<dialog id="siteDlg">
+  <form id="siteForm">
+    <h2>Add a site</h2>
+    <label>ATM ID<input name="id" required autocapitalize="characters"></label>
+    <label>Name<input name="name"></label>
+    <label>Location<input name="loc" required placeholder="24.67, 46.83 or a full Google Maps link"></label>
+    <button type="button" id="siteGps" class="link">Use where I am now</button>
+    <p id="siteErr" class="err" role="alert"></p>
+    <div class="btns"><button type="button" id="siteCancel">Cancel</button><button class="primary">Save site</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
